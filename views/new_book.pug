@@ -1,0 +1,51 @@
+extends layout
+
+block content
+    .container
+        h1 New Book
+        include errors 
+        form(method='POST' action=`/books/new`)
+            p 
+                label(for='title') Title
+                input.form-control(
+                    type='text'
+                    id='title'
+                    name='title'
+                    value=''
+                    required
+                )
+
+            p 
+                label(for='author') Author
+                input.form-control(
+                    type='text'
+                    id='author'
+                    name='author'
+                    value=''
+                    required
+                )
+
+            p 
+                label(for='genre') Genre
+                input.form-control(
+                    type='text'
+                    id='genre'
+                    name='genre'
+                    value=''
+                    required 
+                )
+
+            p 
+                label(for='year') Published Date
+                input.form-control(
+                    type='text'
+                    id='year'
+                    name='year'
+                    value=''
+                    required 
+                )
+
+            p 
+                input(type='submit' value="Create Book")
+            p 
+                a.button.btn-secondary(href='/books') Cancel

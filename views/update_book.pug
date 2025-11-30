@@ -1,0 +1,9 @@
+extends layout
+
+block content
+    .container
+        h1 Update Book
+        include errors 
+        form(method='POST' action=`/books/${book.id}`)
+            include form
+        include delete_form

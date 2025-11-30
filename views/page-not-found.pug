@@ -1,0 +1,11 @@
+extends layout
+
+block content
+  h1= message
+  h2= error.status
+  p 
+    a.button.btn-secondary(href='/books') Return Home
+
+  pre #{error.stack}
+
+  

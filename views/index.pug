@@ -1,0 +1,47 @@
+extends layout
+
+block content
+  h1= title
+  p 
+    a.button(href="/books/new") Create New Book
+    form(method="POST" action="/books")
+      input(type="search" name="search" id="search")
+      input(type='submit' value="Search" id="searchbutton")
+  table
+    thead 
+      tr 
+        th Title
+        th Author 
+        th Genre 
+        th Year 
+    tbody 
+      each book, i in books
+          tr 
+            td
+              a(href=`/books/${book.id}`) #{book.title}  
+            td= book.author 
+            td= book.genre 
+            td= book.year 
+    // Pagination Controls
+    nav.pagination
+      ul
+        // Previous link
+        if currentPage > 1
+          li
+            a(href=generatePageLink(currentPage - 1)) Previous
+        else
+          li.disabled Previous
+
+        // Page numbers
+        - var i = 1
+        while i <= totalPages
+          li(class={ active: currentPage === i })
+            a(href=generatePageLink(i))= i
+          - i++
+        
+        // Next link
+        if currentPage < totalPages
+          li
+            a(href=generatePageLink(currentPage + 1)) Next
+        else
+          li.disabled Next
