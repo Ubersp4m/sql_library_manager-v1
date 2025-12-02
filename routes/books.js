@@ -80,9 +80,9 @@ router.post('/new', asyncHandler(async (req, res, next) => {
     book = await Book.create(req.body);
     res.redirect('/books/' + book.id);
   }catch(err){
-     if(error.name === "SequelizeValidationError") { // checking the error
+     if(err.name === "SequelizeValidationError") { // checking the error
       book = await Book.build(req.body);
-      res.render("new_book", { book, errors: error.errors, title: "New Book" })
+      res.render("new_book", { book, errors: err.errors, title: "New Book" })
     } else {
       throw error; // error caught in the asyncHandler's catch block
     }  
@@ -92,14 +92,14 @@ router.post('/new', asyncHandler(async (req, res, next) => {
 //gets book by id and loads update_book view with form
 router.get('/:id', asyncHandler(async (req, res, next) => {
   const book = await Book.findByPk(req.params.id);
-  if(book){
+ if(book){
     res.render('update_book', {book, title: book.title});
   }
   else{
     let error = new Error('Not Found');
     error.message = "Page not found";
     error.status = 404;
-    res.render('page-not-found', {title: 'Error', error});
+    next(error);
   }
 }));
 
