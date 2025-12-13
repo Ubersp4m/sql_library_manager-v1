@@ -46,7 +46,7 @@ module.exports = (sequelize, DataTypes) => {
       allowNull: false,
       validate: {
         notEmpty: {
-          msg: '"Year published" is required'
+          msg: '"Published Date" is required'
         }
       }
     }
