@@ -95,7 +95,7 @@ router.get('/:id', asyncHandler(async (req, res, next) => {
  if(book){
     res.render('update_book', {book, title: book.title});
   }
-  else{
+  else{ 
     let error = new Error('Not Found');
     error.message = "Page not found";
     error.status = 404;
